@@ -1,0 +1,33 @@
+In file included from src/matmul.cpp:2:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/random:1702:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__random/mersenne_twister_engine.h:331:25: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+  331 |     __x_[__i] = (__f * (__x_[__i - 1] ^ __rshift<__w - 2>(__x_[__i - 1])) + __i) & _Max;
+      |                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__random/mersenne_twister_engine.h:330:3: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+  330 |   for (size_t __i = 1; __i < __n; ++__i)
+      |   ^
+src/matmul.cpp:27:3: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   27 |   for (auto& x: A) x = dist(rng);
+      |   ^
+In file included from src/matmul.cpp:2:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/random:1702:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__random/mersenne_twister_engine.h:417:31: remark: loop not vectorized: cannot identify array bounds [-Rpass-analysis=loop-vectorize]
+  417 |   const result_type __yp   = (__x_[__i_] & ~__mask) | (__x_[__j] & __mask);
+      |                               ^
+src/matmul.cpp:27:3: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+   27 |   for (auto& x: A) x = dist(rng);
+      |   ^
+src/matmul.cpp:28:3: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+   28 |   for (auto& x: B) x = dist(rng);
+      |   ^
+In file included from src/matmul.cpp:2:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/random:1702:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__random/mersenne_twister_engine.h:417:31: remark: loop not vectorized: cannot identify array bounds [-Rpass-analysis=loop-vectorize]
+  417 |   const result_type __yp   = (__x_[__i_] & ~__mask) | (__x_[__j] & __mask);
+      |                               ^
+src/matmul.cpp:28:3: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+   28 |   for (auto& x: B) x = dist(rng);
+      |   ^
+src/matmul.cpp:15:7: remark: vectorized loop (vectorization width: 4, interleaved count: 4) [-Rpass=loop-vectorize]
+   15 |       for (int j = 0; j < N; ++j)
+      |       ^

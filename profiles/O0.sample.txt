@@ -1,0 +1,219 @@
+Analysis of sampling matmul_O0 (pid 42094) every 1 millisecond
+Process:         matmul_O0 [42094]
+Path:            /Users/USER/*/matmul_O0
+Load Address:    0x102768000
+Identifier:      matmul_O0
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  zsh [31872]
+Target Type:     live task
+
+Date/Time:       2025-11-08 14:44:56.164 +0200
+Launch Time:     2025-11-08 14:44:56.091 +0200
+OS Version:      macOS 15.6.1 (24G90)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+----
+
+Call graph:
+    45484 Thread_27863895   DispatchQueue_1: com.apple.main-thread  (serial)
+      45484 start  (in dyld) + 6076  [0x18d116b98]
+        45283 main  (in matmul_O0) + 684  [0x102768794]  matmul.cpp:31
+        + 31100 matmul_kernel(float const*, float const*, float*, int)  (in matmul_O0) + 120,208,...  [0x102768b60,0x102768bb8,...]  matmul.cpp:15
+        + 14078 matmul_kernel(float const*, float const*, float*, int)  (in matmul_O0) + 172,192,...  [0x102768b94,0x102768ba8,...]  matmul.cpp:16
+        + 85 matmul_kernel(float const*, float const*, float*, int)  (in matmul_O0) + 224  [0x102768bc8]  matmul.cpp:17
+        + 20 matmul_kernel(float const*, float const*, float*, int)  (in matmul_O0) + 60,228,...  [0x102768b24,0x102768bcc,...]  matmul.cpp:13
+        75 main  (in matmul_O0) + 560  [0x102768718]  matmul.cpp:28
+        + 64 std::uniform_real_distribution<float>::operator()[abi:ne200100]<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0) + 36  [0x102768abc]  uniform_real_distribution.h:73
+        + ! 43 std::uniform_real_distribution<float>::operator()<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::uniform_real_distribution<float>::param_type const&)  (in matmul_O0) + 68  [0x10276a088]  uniform_real_distribution.h:103
+        + ! : 29 std::generate_canonical[abi:ne200100]<float, 24ul, std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0) + 108  [0x10276a14c]  generate_canonical.h:41
+        + ! : | 5 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 136  [0x10276a28c]  mersenne_twister_engine.h:419
+        + ! : | + 3 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::__rshift[abi:ne200100]<1ul, 0>(unsigned int)  (in matmul_O0) + 8  [0x10276a358]  mersenne_twister_engine.h:304
+        + ! : | + 2 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::__rshift[abi:ne200100]<1ul, 0>(unsigned int)  (in matmul_O0) + 4  [0x10276a500]
+        + ! : | 4 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 320,304  [0x10276a344,0x10276a334]  mersenne_twister_engine.h:424
+        + ! : | 3 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 204  [0x10276a2d0]  mersenne_twister_engine.h:420
+        + ! : | + 2 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::__rshift[abi:ne200100]<11ul, 0>(unsigned int)  (in matmul_O0) + 4  [0x10276a50c]
+        + ! : | + 1 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::__rshift[abi:ne200100]<11ul, 0>(unsigned int)  (in matmul_O0) + 8  [0x10276a370]  mersenne_twister_engine.h:304
+        + ! : | 3 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 276  [0x10276a318]  mersenne_twister_engine.h:423
+        + ! : | + 2 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::__lshift[abi:ne200100]<15ul, 0>(unsigned int)  (in matmul_O0) + 8  [0x10276a3a4]  mersenne_twister_engine.h:294
+        + ! : | + 1 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::__lshift[abi:ne200100]<15ul, 0>(unsigned int)  (in matmul_O0) + 4  [0x10276a524]
+        + ! : | 2 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 24  [0x10276a21c]  mersenne_twister_engine.h:415
+        + ! : | 2 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 92  [0x10276a260]  mersenne_twister_engine.h:418
+        + ! : | 2 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 124,128  [0x10276a280,0x10276a284]  mersenne_twister_engine.h:419
+        + ! : | 2 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 192,196  [0x10276a2c4,0x10276a2c8]  mersenne_twister_engine.h:420
+        + ! : | 2 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 244  [0x10276a2f8]  mersenne_twister_engine.h:422
+        + ! : | + 2 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::__lshift[abi:ne200100]<7ul, 0>(unsigned int)  (in matmul_O0) + 24  [0x10276a398]  mersenne_twister_engine.h:294
+        + ! : | 1 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 4  [0x10276a208]  mersenne_twister_engine.h:414
+        + ! : | 1 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 60  [0x10276a240]  mersenne_twister_engine.h:417
+        + ! : | 1 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 268  [0x10276a310]  mersenne_twister_engine.h:423
+        + ! : | 1 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 312  [0x10276a33c]  mersenne_twister_engine.h:424
+        + ! : |   1 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::__rshift[abi:ne200100]<18ul, 0>(unsigned int)  (in matmul_O0) + 8  [0x10276a3c0]  mersenne_twister_engine.h:304
+        + ! : 5 std::generate_canonical[abi:ne200100]<float, 24ul, std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0) + 264  [0x10276a1e8]  generate_canonical.h:44
+        + ! : 3 std::generate_canonical[abi:ne200100]<float, 24ul, std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0) + 44  [0x10276a10c]  generate_canonical.h:38
+        + ! : 2 std::generate_canonical[abi:ne200100]<float, 24ul, std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0) + 60  [0x10276a11c]  generate_canonical.h:39
+        + ! : | 2 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::min[abi:ne200100]()  (in matmul_O0) + 0  [0x10276a1fc]  mersenne_twister_engine.h:182
+        + ! : 2 std::generate_canonical[abi:ne200100]<float, 24ul, std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0) + 148  [0x10276a174]  generate_canonical.h:42
+        + ! : 1 std::generate_canonical[abi:ne200100]<float, 24ul, std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0) + 52  [0x10276a114]  generate_canonical.h:39
+        + ! : | 1 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::max[abi:ne200100]()  (in matmul_O0) + 0  [0x10276a1f4]  mersenne_twister_engine.h:183
+        + ! : 1 std::generate_canonical[abi:ne200100]<float, 24ul, std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0) + 116  [0x10276a154]  generate_canonical.h:41
+        + ! :   1 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::min[abi:ne200100]()  (in matmul_O0) + 4  [0x10276a200]  mersenne_twister_engine.h:182
+        + ! 11 std::uniform_real_distribution<float>::operator()<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::uniform_real_distribution<float>::param_type const&)  (in matmul_O0) + 24,36,...  [0x10276a05c,0x10276a068,...]  uniform_real_distribution.h:103
+        + ! 8 std::uniform_real_distribution<float>::operator()<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::uniform_real_distribution<float>::param_type const&)  (in matmul_O0) + 80  [0x10276a094]  uniform_real_distribution.h:103
+        + ! : 8 std::uniform_real_distribution<float>::param_type::a[abi:ne200100]() const  (in matmul_O0) + 12  [0x10276a0d4]  uniform_real_distribution.h:45
+        + ! 1 std::uniform_real_distribution<float>::operator()<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::uniform_real_distribution<float>::param_type const&)  (in matmul_O0) + 4  [0x10276a41c]
+        + ! 1 std::uniform_real_distribution<float>::operator()<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::uniform_real_distribution<float>::param_type const&)  (in matmul_O0) + 44  [0x10276a070]  uniform_real_distribution.h:103
+        + !   1 std::uniform_real_distribution<float>::param_type::a[abi:ne200100]() const  (in matmul_O0) + 12  [0x10276a0d4]  uniform_real_distribution.h:45
+        + 8 std::uniform_real_distribution<float>::operator()[abi:ne200100]<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0) + 36,24  [0x102768abc,0x102768ab0]  uniform_real_distribution.h:73
+        + 3 std::uniform_real_distribution<float>::operator()[abi:ne200100]<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0) + 4  [0x10276a3e0]
+        44 main  (in matmul_O0) + 376  [0x102768660]  matmul.cpp:27
+        + 34 std::uniform_real_distribution<float>::operator()[abi:ne200100]<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0) + 36  [0x102768abc]  uniform_real_distribution.h:73
+        + ! 22 std::uniform_real_distribution<float>::operator()<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::uniform_real_distribution<float>::param_type const&)  (in matmul_O0) + 68  [0x10276a088]  uniform_real_distribution.h:103
+        + ! : 15 std::generate_canonical[abi:ne200100]<float, 24ul, std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0) + 108  [0x10276a14c]  generate_canonical.h:41
+        + ! : | 3 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 136  [0x10276a28c]  mersenne_twister_engine.h:419
+        + ! : | + 2 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::__rshift[abi:ne200100]<1ul, 0>(unsigned int)  (in matmul_O0) + 8  [0x10276a358]  mersenne_twister_engine.h:304
+        + ! : | + 1 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::__rshift[abi:ne200100]<1ul, 0>(unsigned int)  (in matmul_O0) + 4  [0x10276a500]
+        + ! : | 3 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 204  [0x10276a2d0]  mersenne_twister_engine.h:420
+        + ! : | + 3 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::__rshift[abi:ne200100]<11ul, 0>(unsigned int)  (in matmul_O0) + 8  [0x10276a370]  mersenne_twister_engine.h:304
+        + ! : | 3 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 312  [0x10276a33c]  mersenne_twister_engine.h:424
+        + ! : | + 2 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::__rshift[abi:ne200100]<18ul, 0>(unsigned int)  (in matmul_O0) + 8  [0x10276a3c0]  mersenne_twister_engine.h:304
+        + ! : | + 1 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::__rshift[abi:ne200100]<18ul, 0>(unsigned int)  (in matmul_O0) + 4  [0x10276a530]
+        + ! : | 2 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 304,320  [0x10276a334,0x10276a344]  mersenne_twister_engine.h:424
+        + ! : | 1 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 124  [0x10276a280]  mersenne_twister_engine.h:419
+        + ! : | 1 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 188  [0x10276a2c0]  mersenne_twister_engine.h:420
+        + ! : | 1 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 244  [0x10276a2f8]  mersenne_twister_engine.h:422
+        + ! : | + 1 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::__lshift[abi:ne200100]<7ul, 0>(unsigned int)  (in matmul_O0) + 4  [0x10276a518]
+        + ! : | 1 std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0) + 268  [0x10276a310]  mersenne_twister_engine.h:423
+        + ! : 4 std::generate_canonical[abi:ne200100]<float, 24ul, std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0) + 264  [0x10276a1e8]  generate_canonical.h:44
+        + ! : 2 std::generate_canonical[abi:ne200100]<float, 24ul, std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0) + 148  [0x10276a174]  generate_canonical.h:42
+        + ! : 1 std::generate_canonical[abi:ne200100]<float, 24ul, std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0) + 100  [0x10276a144]  generate_canonical.h:41
+        + ! 4 std::uniform_real_distribution<float>::operator()<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::uniform_real_distribution<float>::param_type const&)  (in matmul_O0) + 24,72,...  [0x10276a05c,0x10276a08c,...]  uniform_real_distribution.h:103
+        + ! 3 std::uniform_real_distribution<float>::operator()<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::uniform_real_distribution<float>::param_type const&)  (in matmul_O0) + 4  [0x10276a41c]
+        + ! 3 std::uniform_real_distribution<float>::operator()<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::uniform_real_distribution<float>::param_type const&)  (in matmul_O0) + 80  [0x10276a094]  uniform_real_distribution.h:103
+        + ! : 3 std::uniform_real_distribution<float>::param_type::a[abi:ne200100]() const  (in matmul_O0) + 12  [0x10276a0d4]  uniform_real_distribution.h:45
+        + ! 1 std::uniform_real_distribution<float>::operator()<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::uniform_real_distribution<float>::param_type const&)  (in matmul_O0) + 32  [0x10276a064]  uniform_real_distribution.h:103
+        + ! : 1 std::uniform_real_distribution<float>::param_type::b[abi:ne200100]() const  (in matmul_O0) + 12  [0x10276a0bc]  uniform_real_distribution.h:46
+        + ! 1 std::uniform_real_distribution<float>::operator()<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::uniform_real_distribution<float>::param_type const&)  (in matmul_O0) + 44  [0x10276a070]  uniform_real_distribution.h:103
+        + !   1 std::uniform_real_distribution<float>::param_type::a[abi:ne200100]() const  (in matmul_O0) + 12  [0x10276a0d4]  uniform_real_distribution.h:45
+        + 8 std::uniform_real_distribution<float>::operator()[abi:ne200100]<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0) + 36,24,...  [0x102768abc,0x102768ab0,...]  uniform_real_distribution.h:73
+        + 2 std::uniform_real_distribution<float>::operator()[abi:ne200100]<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0) + 4  [0x10276a3e0]
+        14 main  (in matmul_O0) + 344  [0x102768640]  matmul.cpp:27
+        + 12 std::operator!=[abi:ne200100]<float*>(std::__wrap_iter<float*> const&, std::__wrap_iter<float*> const&)  (in matmul_O0) + 32  [0x102768a70]  wrap_iter.h:150
+        + ! 7 std::operator==[abi:ne200100]<float*>(std::__wrap_iter<float*> const&, std::__wrap_iter<float*> const&)  (in matmul_O0) + 32,56,...  [0x102768d34,0x102768d4c,...]  wrap_iter.h:125
+        + ! 4 std::operator==[abi:ne200100]<float*>(std::__wrap_iter<float*> const&, std::__wrap_iter<float*> const&)  (in matmul_O0) + 28  [0x102768d30]  wrap_iter.h:125
+        + ! : 4 std::__wrap_iter<float*>::base[abi:ne200100]() const  (in matmul_O0) + 12  [0x102768d64]  wrap_iter.h:103
+        + ! 1 std::operator==[abi:ne200100]<float*>(std::__wrap_iter<float*> const&, std::__wrap_iter<float*> const&)  (in matmul_O0) + 40  [0x102768d3c]  wrap_iter.h:125
+        + !   1 std::__wrap_iter<float*>::base[abi:ne200100]() const  (in matmul_O0) + 12  [0x102768d64]  wrap_iter.h:103
+        + 2 std::operator!=[abi:ne200100]<float*>(std::__wrap_iter<float*> const&, std::__wrap_iter<float*> const&)  (in matmul_O0) + 24,36  [0x102768a68,0x102768a74]  wrap_iter.h:150
+        12 main  (in matmul_O0) + 528  [0x1027686f8]  matmul.cpp:28
+        + 7 std::operator!=[abi:ne200100]<float*>(std::__wrap_iter<float*> const&, std::__wrap_iter<float*> const&)  (in matmul_O0) + 24,36,...  [0x102768a68,0x102768a74,...]  wrap_iter.h:150
+        + 5 std::operator!=[abi:ne200100]<float*>(std::__wrap_iter<float*> const&, std::__wrap_iter<float*> const&)  (in matmul_O0) + 32  [0x102768a70]  wrap_iter.h:150
+        +   4 std::operator==[abi:ne200100]<float*>(std::__wrap_iter<float*> const&, std::__wrap_iter<float*> const&)  (in matmul_O0) + 36,32,...  [0x102768d38,0x102768d34,...]  wrap_iter.h:125
+        +   1 std::operator==[abi:ne200100]<float*>(std::__wrap_iter<float*> const&, std::__wrap_iter<float*> const&)  (in matmul_O0) + 28  [0x102768d30]  wrap_iter.h:125
+        +     1 std::__wrap_iter<float*>::base[abi:ne200100]() const  (in matmul_O0) + 12  [0x102768d64]  wrap_iter.h:103
+        12 main  (in matmul_O0) + 536,584,...  [0x102768700,0x102768730,...]  matmul.cpp:28
+        12 main  (in matmul_O0) + 968  [0x1027688b0]  matmul.cpp:37
+        + 12 std::vector<float>::~vector[abi:ne200100]()  (in matmul_O0) + 28  [0x102768d04]  vector.h:259
+        +   12 std::vector<float>::~vector[abi:ne200100]()  (in matmul_O0) + 44  [0x102769bfc]  vector.h:259
+        +     12 std::vector<float>::__destroy_vector::operator()[abi:ne200100]()  (in matmul_O0) + 52  [0x1027698f0]  vector.h:248
+        +       12 std::vector<float>::clear[abi:ne200100]()  (in matmul_O0) + 48  [0x10276996c]  vector.h:531
+        +         7 std::vector<float>::__base_destruct_at_end[abi:ne200100](float*)  (in matmul_O0) + 44,40  [0x102769a44,0x102769a40]  vector.h:748
+        +         3 std::vector<float>::__base_destruct_at_end[abi:ne200100](float*)  (in matmul_O0) + 88  [0x102769a70]  vector.h:749
+        +         ! 2 std::allocator_traits<std::allocator<float>>::destroy[abi:ne200100]<float, 0>(std::allocator<float>&, float*)  (in matmul_O0) + 4  [0x10276a4b8]
+        +         ! 1 std::allocator_traits<std::allocator<float>>::destroy[abi:ne200100]<float, 0>(std::allocator<float>&, float*)  (in matmul_O0) + 24  [0x102769ac0]  allocator_traits.h:324
+        +         2 std::vector<float>::__base_destruct_at_end[abi:ne200100](float*)  (in matmul_O0) + 68  [0x102769a5c]  vector.h:749
+        12 main  (in matmul_O0) + 976  [0x1027688b8]  matmul.cpp:37
+        + 12 std::vector<float>::~vector[abi:ne200100]()  (in matmul_O0) + 28  [0x102768d04]  vector.h:259
+        +   12 std::vector<float>::~vector[abi:ne200100]()  (in matmul_O0) + 44  [0x102769bfc]  vector.h:259
+        +     12 std::vector<float>::__destroy_vector::operator()[abi:ne200100]()  (in matmul_O0) + 52  [0x1027698f0]  vector.h:248
+        +       12 std::vector<float>::clear[abi:ne200100]()  (in matmul_O0) + 48  [0x10276996c]  vector.h:531
+        +         7 std::vector<float>::__base_destruct_at_end[abi:ne200100](float*)  (in matmul_O0) + 88  [0x102769a70]  vector.h:749
+        +         ! 4 std::allocator_traits<std::allocator<float>>::destroy[abi:ne200100]<float, 0>(std::allocator<float>&, float*)  (in matmul_O0) + 32  [0x102769ac8]  allocator_traits.h:324
+        +         ! : 4 std::allocator<float>::destroy[abi:ne200100](float*)  (in matmul_O0) + 8  [0x102769adc]  allocator.h:156
+        +         ! 1 std::allocator_traits<std::allocator<float>>::destroy[abi:ne200100]<float, 0>(std::allocator<float>&, float*)  (in matmul_O0) + 4  [0x10276a4b8]
+        +         ! 1 std::allocator_traits<std::allocator<float>>::destroy[abi:ne200100]<float, 0>(std::allocator<float>&, float*)  (in matmul_O0) + 24  [0x102769ac0]  allocator_traits.h:324
+        +         ! 1 std::allocator_traits<std::allocator<float>>::destroy[abi:ne200100]<float, 0>(std::allocator<float>&, float*)  (in matmul_O0) + 32  [0x102769ac8]  allocator_traits.h:326
+        +         3 std::vector<float>::__base_destruct_at_end[abi:ne200100](float*)  (in matmul_O0) + 44,40  [0x102769a44,0x102769a40]  vector.h:748
+        +         2 std::vector<float>::__base_destruct_at_end[abi:ne200100](float*)  (in matmul_O0) + 68,80  [0x102769a5c,0x102769a68]  vector.h:749
+        11 main  (in matmul_O0) + 960  [0x1027688a8]  matmul.cpp:37
+        + 11 std::vector<float>::~vector[abi:ne200100]()  (in matmul_O0) + 28  [0x102768d04]  vector.h:259
+        +   11 std::vector<float>::~vector[abi:ne200100]()  (in matmul_O0) + 44  [0x102769bfc]  vector.h:259
+        +     11 std::vector<float>::__destroy_vector::operator()[abi:ne200100]()  (in matmul_O0) + 52  [0x1027698f0]  vector.h:248
+        +       11 std::vector<float>::clear[abi:ne200100]()  (in matmul_O0) + 48  [0x10276996c]  vector.h:531
+        +         7 std::vector<float>::__base_destruct_at_end[abi:ne200100](float*)  (in matmul_O0) + 88  [0x102769a70]  vector.h:749
+        +         ! 3 std::allocator_traits<std::allocator<float>>::destroy[abi:ne200100]<float, 0>(std::allocator<float>&, float*)  (in matmul_O0) + 32  [0x102769ac8]  allocator_traits.h:324
+        +         ! : 3 std::allocator<float>::destroy[abi:ne200100](float*)  (in matmul_O0) + 8  [0x102769adc]  allocator.h:156
+        +         ! 2 std::allocator_traits<std::allocator<float>>::destroy[abi:ne200100]<float, 0>(std::allocator<float>&, float*)  (in matmul_O0) + 4  [0x10276a4b8]
+        +         ! 2 std::allocator_traits<std::allocator<float>>::destroy[abi:ne200100]<float, 0>(std::allocator<float>&, float*)  (in matmul_O0) + 24  [0x102769ac0]  allocator_traits.h:324
+        +         3 std::vector<float>::__base_destruct_at_end[abi:ne200100](float*)  (in matmul_O0) + 44  [0x102769a44]  vector.h:748
+        +         1 std::vector<float>::__base_destruct_at_end[abi:ne200100](float*)  (in matmul_O0) + 76  [0x102769a64]  vector.h:749
+        +           1 std::__to_address[abi:ne200100]<float>(float*)  (in matmul_O0) + 8  [0x1027697b0]  pointer_traits.h:193
+        7 main  (in matmul_O0) + 332,352,...  [0x102768634,0x102768648,...]  matmul.cpp:27
+        2 main  (in matmul_O0) + 544  [0x102768708]  matmul.cpp:28
+          2 std::__wrap_iter<float*>::operator*[abi:ne200100]() const  (in matmul_O0) + 12  [0x102768a8c]  wrap_iter.h:60
+
+Total number in stack (recursive counted multiple, when >=5):
+
+Sort by top of stack, same collapsed (when >= 5):
+        matmul_kernel(float const*, float const*, float*, int)  (in matmul_O0)        45283
+        std::uniform_real_distribution<float>::operator()[abi:ne200100]<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0)        21
+        std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::operator()()  (in matmul_O0)        20
+        main  (in matmul_O0)        19
+        std::uniform_real_distribution<float>::operator()<std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&, std::uniform_real_distribution<float>::param_type const&)  (in matmul_O0)        19
+        std::generate_canonical[abi:ne200100]<float, 24ul, std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>>(std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>&)  (in matmul_O0)        17
+        std::vector<float>::__base_destruct_at_end[abi:ne200100](float*)  (in matmul_O0)        17
+        std::uniform_real_distribution<float>::param_type::a[abi:ne200100]() const  (in matmul_O0)        13
+        std::operator==[abi:ne200100]<float*>(std::__wrap_iter<float*> const&, std::__wrap_iter<float*> const&)  (in matmul_O0)        11
+        std::allocator_traits<std::allocator<float>>::destroy[abi:ne200100]<float, 0>(std::allocator<float>&, float*)  (in matmul_O0)        10
+        std::operator!=[abi:ne200100]<float*>(std::__wrap_iter<float*> const&, std::__wrap_iter<float*> const&)  (in matmul_O0)        9
+        std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::__rshift[abi:ne200100]<1ul, 0>(unsigned int)  (in matmul_O0)        8
+        std::allocator<float>::destroy[abi:ne200100](float*)  (in matmul_O0)        7
+        std::__wrap_iter<float*>::base[abi:ne200100]() const  (in matmul_O0)        6
+        std::mersenne_twister_engine<unsigned int, 32ul, 624ul, 397ul, 31ul, 2567483615u, 11ul, 4294967295u, 7ul, 2636928640u, 15ul, 4022730752u, 18ul, 1812433253u>::__rshift[abi:ne200100]<11ul, 0>(unsigned int)  (in matmul_O0)        6
+
+Binary Images:
+       0x102768000 -        0x10276a7f3 +matmul_O0 (0) <E88CFE49-5E11-48E5-AD12-BAE5C6B25943> /Users/*/matmul_O0
+       0x18d0bc000 -        0x18d10f893  libobjc.A.dylib (940.4) <8CA52E4D-F699-3D14-8061-EEA9D4366538> /usr/lib/libobjc.A.dylib
+       0x18d110000 -        0x18d1ab577  dyld (1.0.0 - 1286.10) <3247E185-CED2-36FF-9E29-47A77C23E004> /usr/lib/dyld
+       0x18d1ac000 -        0x18d1af168  libsystem_blocks.dylib (96) <BA8F0C40-B12D-3D8B-8396-FC3F8A733C27> /usr/lib/system/libsystem_blocks.dylib
+       0x18d1b0000 -        0x18d1fa8ff  libxpc.dylib (2894.140.12) <1B8951EB-68DB-37BA-9581-240B796AA872> /usr/lib/system/libxpc.dylib
+       0x18d1fb000 -        0x18d2167ff  libsystem_trace.dylib (1643.120.5) <AC8466B8-AF1D-3895-876B-228151F0DF1D> /usr/lib/system/libsystem_trace.dylib
+       0x18d217000 -        0x18d2b53b7  libcorecrypto.dylib (1736.140.2) <7254F3F1-A46F-30B6-934A-511B730A8FC7> /usr/lib/system/libcorecrypto.dylib
+       0x18d2b6000 -        0x18d2fd06f  libsystem_malloc.dylib (715.140.5) <85947F4E-385D-3B6D-9BF5-844EFE876D53> /usr/lib/system/libsystem_malloc.dylib
+       0x18d2fe000 -        0x18d34475f  libdispatch.dylib (1521.140.2) <24CE0D89-4114-30C2-A81A-3DB1F5931CFF> /usr/lib/system/libdispatch.dylib
+       0x18d345000 -        0x18d347d1b  libsystem_featureflags.dylib (97) <856DB4EF-8C67-3842-970C-6FA814B07749> /usr/lib/system/libsystem_featureflags.dylib
+       0x18d348000 -        0x18d3c9243  libsystem_c.dylib (1698.140.3) <DFEA8794-80CE-37C3-8F6A-108AA1D0B1B0> /usr/lib/system/libsystem_c.dylib
+       0x18d3ca000 -        0x18d456ff7  libc++.1.dylib (1900.181) <643ED232-CE19-3F63-8015-0AEE768C002F> /usr/lib/libc++.1.dylib
+       0x18d457000 -        0x18d474fff  libc++abi.dylib (1900.181) <776A4AFB-71EE-32AB-B2EE-E6FF80818654> /usr/lib/libc++abi.dylib
+       0x18d475000 -        0x18d4b0653  libsystem_kernel.dylib (11417.140.69) <6E4A96AD-04B8-3E8A-B91D-087E62306246> /usr/lib/system/libsystem_kernel.dylib
+       0x18d4b1000 -        0x18d4bda47  libsystem_pthread.dylib (536) <D6494BA9-171E-39FC-B1AA-28ECF87975D1> /usr/lib/system/libsystem_pthread.dylib
+       0x18d4be000 -        0x18d4edba3  libdyld.dylib (1286.10) <01BCB3F7-AB89-30BD-87EE-91B291EADAE8> /usr/lib/system/libdyld.dylib
+       0x18d4ee000 -        0x18d4f5e0b  libsystem_platform.dylib (349.140.6) <FD19A599-8750-31F9-924F-C2810C938371> /usr/lib/system/libsystem_platform.dylib
+       0x18d4f6000 -        0x18d5256f7  libsystem_info.dylib (597) <9720B57E-A0DF-3BDD-8149-0801054B5D00> /usr/lib/system/libsystem_info.dylib
+       0x190fbc000 -        0x190fc6387  libsystem_darwin.dylib (1698.140.3) <8E58BBDB-E560-3AB4-8A1D-849AB83CBFC5> /usr/lib/system/libsystem_darwin.dylib
+       0x19141e000 -        0x19142ffeb  libsystem_notify.dylib (342) <6A411086-A1A2-349F-B9CA-348F9DCBB415> /usr/lib/system/libsystem_notify.dylib
+       0x193421000 -        0x19343be8f  libsystem_networkextension.dylib (2063.140.6) <8183B684-71EB-3FB1-8378-EB830CADAE7D> /usr/lib/system/libsystem_networkextension.dylib
+       0x1934b8000 -        0x1934cffdb  libsystem_asl.dylib (402) <FE29D1E8-D286-33F9-81CB-822E632D1571> /usr/lib/system/libsystem_asl.dylib
+       0x195015000 -        0x19501d3a7  libsystem_symptoms.dylib (2022.140.4) <AABA26A2-74BC-3219-BAA3-ACC8D81D8589> /usr/lib/system/libsystem_symptoms.dylib
+       0x198862000 -        0x19889238f  libsystem_containermanager.dylib (689.100.6) <24EE4AC1-5C9F-3EE0-8B4E-9D060EBCBD41> /usr/lib/system/libsystem_containermanager.dylib
+       0x199ac7000 -        0x199acb5df  libsystem_configuration.dylib (1351.140.5) <B1ADB810-702B-3646-8B66-EB2C288FE51A> /usr/lib/system/libsystem_configuration.dylib
+       0x199acc000 -        0x199ad247f  libsystem_sandbox.dylib (2401.140.15) <B86C6D35-683E-3156-BAB2-A422F5AFF2BD> /usr/lib/system/libsystem_sandbox.dylib
+       0x19aad7000 -        0x19aad9fe3  libquarantine.dylib (181.120.2) <8CE8DAD0-52D6-3F46-98EF-161E1397FB48> /usr/lib/system/libquarantine.dylib
+       0x19b1ed000 -        0x19b1f4033  libsystem_coreservices.dylib (178.6.1) <A4E84D5A-8D0E-3692-B888-89B9EEF8753D> /usr/lib/system/libsystem_coreservices.dylib
+       0x19b66c000 -        0x19b6a92b7  libsystem_m.dylib (3291.100.4) <0D060230-BD2F-3C8E-ACB9-8A79F5CD8EDE> /usr/lib/system/libsystem_m.dylib
+       0x19b6ab000 -        0x19b6ae4e7  libmacho.dylib (1024.3) <87AB4EEF-3A18-3399-A767-C6BF4ECEDCEB> /usr/lib/system/libmacho.dylib
+       0x19b6c8000 -        0x19b6d55ef  libcommonCrypto.dylib (600035) <E6BC26C2-DED7-3C04-A670-AEDB150BDB1F> /usr/lib/system/libcommonCrypto.dylib
+       0x19b6d6000 -        0x19b6dfad7  libunwind.dylib (1900.125) <F753CC2B-775B-3567-B0C6-D2989CA9EBF4> /usr/lib/system/libunwind.dylib
+       0x19b6e8000 -        0x19b6f269f  libcopyfile.dylib (224) <213FA18D-6145-3615-8DB5-906B6863EAB9> /usr/lib/system/libcopyfile.dylib
+       0x19b6f3000 -        0x19b6f698f  libcompiler_rt.dylib (103.3) <F0F65700-8E9D-35F3-AC32-952D363190BC> /usr/lib/system/libcompiler_rt.dylib
+       0x19b6f7000 -        0x19b6fba1b  libsystem_collections.dylib (1698.140.3) <B77BE835-646C-3F05-BDBD-7703DE140F6A> /usr/lib/system/libsystem_collections.dylib
+       0x19b6fc000 -        0x19b6ff2c7  libsystem_secinit.dylib (153.140.2) <D15B45AD-1345-34BF-B8E3-05336C4046A0> /usr/lib/system/libsystem_secinit.dylib
+       0x19b700000 -        0x19b702b6f  libremovefile.dylib (81) <9BCF9A24-BECB-3DED-A78E-3A3ECD1B1757> /usr/lib/system/libremovefile.dylib
+       0x19b703000 -        0x19b703f27  libkeymgr.dylib (31) <B20C6921-D5BE-3BB5-B68C-32D90D629E39> /usr/lib/system/libkeymgr.dylib
+       0x19b704000 -        0x19b70cd57  libsystem_dnssd.dylib (2600.140.3) <61F023F3-E2C5-3F19-BA1B-B02D7564ACC4> /usr/lib/system/libsystem_dnssd.dylib
+       0x19b70d000 -        0x19b7120b3  libcache.dylib (95) <2B900F8F-9EDE-3208-AB17-BD1385B5546A> /usr/lib/system/libcache.dylib
+       0x19b713000 -        0x19b714ca3  libSystem.B.dylib (1351) <072C7C60-2B6C-3E07-AA56-FD1750EADC2F> /usr/lib/libSystem.B.dylib
+       0x274bf4000 -        0x274bfb109  libRosetta.dylib (349) <4EE80AAC-8204-3BD0-AB75-EDD23DE67E2F> /usr/lib/libRosetta.dylib
+       0x27601f000 -        0x276022deb  libsystem_darwindirectory.dylib (122) <277D32FB-F49A-3949-97A4-B190A3DF89E8> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x276023000 -        0x27602a523  libsystem_eligibility.dylib (181.140.5) <27E48AAA-644F-394A-9F62-49CEFB813716> /usr/lib/system/libsystem_eligibility.dylib
+       0x27602b000 -        0x2760306c5  libsystem_sanitizers.dylib (19) <FB86D2F7-4501-38E4-9D9A-83F960D7D7BA> /usr/lib/system/libsystem_sanitizers.dylib
